@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %} {{ libro.nombre }} {% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row g-5 align-items-start">
+        <!-- columna izquierda: imagen del libro -->
+         <div class="col-12 col-md-4">
+            <div class="card shadow-sn border-0 overflow-hidden">
+                <img src="{% static 'img/portadas/' %}{{ libro.imagen }}" class="detalle-img rounded-3 img-fluid">
+            </div>
+         </div>
+        <!-- columna derecha: informacion del libro -->
+         <div class="col-12 col-md-8 text-start">
+            <!-- nombre del libro -->
+             <h1 class="display-5 fw-bold nb-3 text-body">{{ libro.nombre }}</h1>
+            <!-- precio del libro -->
+            <div class="mb-4">
+                <h2 class="text-success fw-bold">{{ libro.precio }}</h2>
+                <small class="text-body-secondary">IVA Incluido</small>
+            <!-- formato del libro -->
+             <p class="text-body mb-4"><strong>Disponible en:</strong> {{ libro.formato }}</p>
+            <!-- botones de accion principales -->
+            <div class="d-flex flex-column flex-sm-row gap-3 mb-5">
+                <a href="{% url 'carrito:agregar' libro.id %}">
+                    <button class="btn btn-success btn-md rounded-3 shadow-sm d-flex align-items-center justify-content-center">
+                        <i class="fas fa-shopping-cart me-2"></i>Agregar al Carrito
+                    </button>
+                </a>
+                <button class="btn btn-outline-danger btn-md rounded-3 shadow-sm d-flex align-items-center justify-content-center">
+                    <i class="fas fa-heart me-2"></i>Agregar a favoritos
+                </button>
+                <a href="{% url 'catalogo:lista_libros' %}">
+                    <button class="btn btn-secondary btn-md rounded-3 shadow-sm d-flex align-items-center justify-content-center mt-3 mt-sm-0">
+                        <i class="fas fa-arrow-left me-2"></i>Volver al catálogo
+                    </button>
+                </a>
+            </div>
+            <!-- detalles del producto -->
+            <div class="mb-5">
+                <h5 class="fw-semibold mb-3 text-body">Detalles del producto</h5>
+                <p class="text-body"><strong>Formato:</strong> {{ libro.formato }}</p>
+                {% if libro.descripcion %}
+                <p class="text-body text-body-secondary">{{ libro.descripcion }}</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

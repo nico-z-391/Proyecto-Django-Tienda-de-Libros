@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %} Resultados de Búsqueda {% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4 text-body">Resultados para "{{ query }}"</h2>
+
+    {% if Lista_libros %}
+
+        <div class="row">
+            {% for libro in Lista_libros %}
+            <div class="col-md-4 mb-3">
+                <div class="card h-100 shadow-sm">
+
+                    {% with 'img/portadas/'|add:libro.imagen as portada_path %}
+                    <img src="{% static portada_path %}" class="card-img-top libro-portada">
+                    {% endwith %}
+
+                    <div class="card-body text-start">
+                        <h5 class="card-title">{{ libro.nombre }}</h5>
+                        <p class="card-text">{{ libro.autor }}</p>
+                        <span class="badge bg-secondary">{{ libro.genero }}</span>
+                    </div>
+                    <div class="card-footer d-flex justify-content-between align-items-center">
+                        <span class="fw-bold">${{ libro.precio|floatformat:0 }}</span>
+                        {% if libro.formato == 'fisico' %}
+                            <span class="badge bg-success">📦 Físico</span>
+                        {% else %}
+                            <span class="badge bg-primary">💻 Digital</span>
+                        {% endif %}
+                    </div>
+                    <a href="{% url 'detalle_libro' libro.pk %}">
+                        <button class="btn btn-primary mt-auto">
+                            <i class="fas fa-info-circle"></i> Ver detalles
+                        </button>
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Paginación -->
+        {% if Lista_libros.has_other_pages %}
+        <nav class="mt-5 d-flex justify-content-center" aria-label="Paginación">
+            <ul class="pagination">
+
+                {% if Lista_libros.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?q={{ query }}&page={{ Lista_libros.previous_page_number }}">«</a>
+                </li>
+                {% else %}
+                <li class="page-item disabled">
+                    <span class="page-link">«</span>
+                </li>
+                {% endif %}
+
+                {% for num in Lista_libros.paginator.page_range %}
+                    {% if Lista_libros.number == num %}
+                    <li class="page-item active">
+                        <span class="page-link">{{ num }}</span>
+                    </li>
+                    {% else %}
+                    <li class="page-item">
+                        <a class="page-link" href="?q={{ query }}&page={{ num }}">{{ num }}</a>
+                    </li>
+                    {% endif %}
+                {% endfor %}
+
+                {% if Lista_libros.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?q={{ query }}&page={{ Lista_libros.next_page_number }}">»</a>
+                </li>
+                {% else %}
+                <li class="page-item disabled">
+                    <span class="page-link">»</span>
+                </li>
+                {% endif %}
+
+            </ul>
+        </nav>
+        {% endif %}
+
+    {% else %}
+        <p class="text-center mt-4 text-body">No se encontraron resultados que coincidan con su búsqueda.</p>
+    {% endif %}
+
+</div>
+{% endblock %}

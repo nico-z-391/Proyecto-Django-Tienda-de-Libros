@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %} Librecitos - Mi Perfil {% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow-sm">
+                <div class="card-body p-4 text-center">
+
+                    <div class="mb-3" style="font-size: 4rem;">👤</div>
+                    <h4 class="fw-bold">{{ request.user.username }}</h4>
+                    <p class="text-body-secondary">{{ request.user.email }}</p>
+
+                    <hr>
+
+                    <a href="{% url 'logout' %}" class="btn btn-outline-danger w-100">Cerrar sesión</a>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

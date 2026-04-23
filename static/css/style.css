@@ -1,0 +1,157 @@
+/* ── HEADER ────────────────────────────────── */
+.site-header {
+    background-color: #000;
+}
+
+.site-header__logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    min-width: 180px;
+}
+
+.site-header__search {
+    flex: 1;
+    max-width: 400px;
+    margin: 0 2rem;
+}
+
+.site-header__img {
+    height: 48px !important;
+    width: 48px !important;
+    object-fit: cover;
+    border-radius: 6px;
+    flex-shrink: 0;
+}
+
+.site-header__title {
+    color: #fff;
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+#toggle-theme {
+    flex-shrink: 0;
+}
+
+
+/* ── USUARIO HEADER ────────────────────────────────── */
+.site-header__user {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+    transition: color 0.2s;
+}
+
+.site-header__user:hover {
+    color: #fff;
+}
+
+/* ── CATÁLOGO ────────────────────────────────── */
+.libro-portada {
+    height: 280px;
+    object-fit: cover;
+}
+
+
+/* ── NAVBAR ────────────────────────────────── */
+.site-navbar {
+    background-color: #111;
+    border-bottom: 1px solid #222;
+}
+
+.site-navbar .nav-link {
+    color: #aaa;
+    font-size: 0.95rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+
+.site-navbar .nav-link:hover {
+    color: #fff;
+    background-color: #222;
+}
+
+.site-navbar .nav-link.active {
+    color: #fff;
+    background-color: #333;
+    font-weight: 600;
+}
+
+
+   
+/* ── VISTA CARRITO (ESCRITORIO) ────────────────────────────────── */
+@media (min-width: 769px) {
+    .carrito-table-wrap .table {
+        border-radius: 0.75rem;
+        overflow: hidden;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+    }
+
+    .carrito-row {
+        border-top: 1px solid rgba(0, 0, 0, 0.04);
+    }
+}
+
+
+   
+/* ── VISTA CARRITO (MÓVIL / TABLET) ────────────────────────────────── */
+@media (max-width: 768px) {
+    .table thead {
+        display: none;
+    }
+
+    .table tbody tr {
+        display: block;
+        margin-bottom: 0.75rem;
+        background: var(--bs-body-secondary-bg);
+        border-radius: 0.75rem;
+        padding: 0.75rem 1rem;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .table tbody tr td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border: none !important;
+        font-size: 0.92rem;
+        padding: 0.35rem 0;
+    }
+
+    .table tbody tr td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: var(--bs-secondary-color);
+        margin-right: 0.75rem;
+        flex: 0 0 auto;
+    }
+
+    .carrito-thumb {
+        width: 50px !important;
+        height: 50px !important;
+        flex: 0 0 auto;
+    }
+
+    .table tbody tr td .btn {
+        min-width: 38px;
+        padding: 0.35rem 0.55rem;
+    }
+}
+
+
+
+
+/* ── FOOTER ────────────────────────────────── */
+.site-footer__img {
+    height: 36px !important;
+    width: 36px !important;
+    object-fit: cover;
+    border-radius: 4px;
+    background-color: #000;
+    flex-shrink: 0;
+}
